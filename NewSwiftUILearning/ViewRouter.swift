@@ -81,6 +81,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case locationManager = "Location (2)"
     case keyboardExamples = "Keyboard (17ish)"
     case markdown = "Markdown (15)"
+    case masking = "Mask (15)"
     case material = "Materials"
     case measurements = "Measurement (10)"
     case menu = "Menu (14)"
@@ -326,6 +327,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             KeyboardExample()
         case .markdown:
             MarkdownExample()
+        case .masking:
+            MaskingExample()
         case .material:
             MaterialExample()
         case .measurements:
