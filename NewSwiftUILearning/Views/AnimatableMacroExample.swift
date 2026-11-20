@@ -8,13 +8,14 @@
 import SwiftUI
 
 // Rough edge: Will cause the macro to fail.  @available(iOS 26.0, *)
+@MainActor
 @Animatable
 struct Wave: Shape {
     var amplitude: Double
     var frequency: Double
     var phase: Double
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         var path = Path()
 
         for x in stride(from: 0, through: rect.width, by: 1) {

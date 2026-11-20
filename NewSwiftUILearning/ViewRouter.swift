@@ -16,6 +16,7 @@ import SwiftUI
 enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case alert = "Alert (15)"
     case angularGradient = "AngularGradient (13)"
+    case animationBasics = "Animation Basics (17)"
     case animimatableMacro = "Animatable Macro (26)"
     case animatableProtocol = "AnimatableProtocl (13)"
     case anyLayout = "AnyLayout (16)"
@@ -45,6 +46,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case dragAndDrop = "Drag and Drop (16)"
     case entryMacro = "Entry Macro (18)"
     case environment = "Environment (17)"
+    case fixedSizeView = "FixedSizeView (13)" // 13 was filled in by Xcode.  Probably not accurate.
     case fixedWidthIcon = "Fixed Width Icon (26)"
     case groupBox = "GroupBox (14)"
     case editButton = "EditButton (13)"
@@ -148,6 +150,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case transformedShape = "TransformedShape (13)"
     case triggerPattern = "Trigger"
     case typedThrows = "Typed Throws"
+    case viewGrouping = "View grouping (17)"
     case visualEffect = "visualEffect (17)"
     case weatherKit = "WeatherKit (16)"
     case webView = "WebView (18.4)"
@@ -179,6 +182,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             BindingExtensions()
         case .angularGradient:
             AngularGradientExample()
+        case .animationBasics:
+            AnimationBasicsExample()
         case .animimatableMacro:
             if #available(iOS 26, *) {
                 AnimatableMacroExample()
@@ -245,6 +250,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             EntryMacroView()
         case .environment:
             EnvironmentExample()
+        case .fixedSizeView:
+            FixedSizeViews()
         case .fixedWidthIcon:
             if #available(iOS 26, *) {
                 FixedWidthLabelIconExample()
@@ -501,6 +508,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             TriggerPatternExample()
         case .typedThrows:
             TypedThrowsView()
+        case .viewGrouping:
+            ViewGroupingExample()
         case .visualEffect:
             VisualEffectExample()
         case .weatherKit:

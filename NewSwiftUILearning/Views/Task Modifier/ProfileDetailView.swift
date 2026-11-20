@@ -34,6 +34,8 @@ struct ProfileDetailView: View {
         .padding()
         .navigationTitle("Profile Details")
         .task(id: error) {
+            try? await Task.sleep(for: .seconds(3))
+
             if let error {
                 print("From task: \(error)")
             } else {
