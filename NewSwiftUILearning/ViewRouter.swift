@@ -71,6 +71,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case inAppWebBrowser = "In App Web (26)"
     case inspector = "Inspector (17)"
     case interactiveScrollTarget = "Interactive Scrolling Frame (17)"
+    case itemBasedAlert = "Item-Based Alert"
+    case itemBasedSheet = "Item-Based Sheet (26)"
     case keyFrameAnimator = "KeyFrameAnimator (17)"
     case label = "Label (14)"
     case labeledContent = "LabeledContent (16)"
@@ -441,6 +443,14 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             }
         case .interactiveScrollTarget:
             InteractiveContainerRelativeFrameExample()
+        case .itemBasedAlert:
+            ItemBasedAlertExample()
+        case .itemBasedSheet:
+            if #available(iOS 26, *) {
+                ItemBasedSheetExample()
+            } else {
+                FutureFeatureView()
+            }
         case .scrollViewIndicators:
             ScrollViewIndicatorsExample()
         case .scrollViewKeyboard:

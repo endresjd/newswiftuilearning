@@ -76,7 +76,6 @@ struct SheetPlacementExample: View {
                 }
                 .buttonStyle(.glassProminent)
             }
-//            .padding()
             .presentationPlacement(placement.presentationPlacement)
             .presentationCompactAdaptation(.sheet)
             .presentationDetents([.fraction(0.50), .medium, .large])
