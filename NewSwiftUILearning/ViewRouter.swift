@@ -33,8 +33,10 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case circle = "Circle (13)"
     case color = "Color (13)"
     case colorPicker = "ColorPicker (14)"
+    case concentricRectangle = "ConcentricRectangle (26)"
     case containerRelativeFrames = "ContainerRelativeFrames (17)"
     case containerRelativeShape = "ContainerRelativeShape (14)"
+    case contentMargins = "ContentMargins (17)"
     case contentUnavailable = "ContentUnavailableView (17)"
     case controls = "Controls (18)"
     case controlGroup = "ControlGroup (15)"
@@ -146,6 +148,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case textSelection = "Text selection/subviewsOf (18)"
     case timelineView = "TimelineView (15)"
     case toggle = "Toggle (13)"
+    case toolBar = "ToolBar (14/27)"
     case toolbarSpacer = "Toolbar Spacer (26)"
     case transformedShape = "TransformedShape (13)"
     case triggerPattern = "Trigger"
@@ -220,6 +223,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             PieChartProgressExampleView()
         case .circle:
             CircleExample()
+        case .concentricRectangle:
+            if #available(iOS 26, *) {
+                ConcentricRectangleExample()
+            } else {
+                FutureFeatureView()
+            }
         case .containerRelativeFrames:
             ContainerRelativeFramesExample()
         case .containerRelativeShape:
@@ -228,6 +237,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             ColorExample()
         case .colorPicker:
             ColorPickerExample()
+        case .contentMargins:
+            ContentMarginsExample()
         case .contentUnavailable:
             ContentUnavailableViewExample()
         case .controlGroup:
@@ -496,6 +507,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             TimelineViewExample()
         case .toggle:
             ToggleExample()
+        case .toolBar:
+            if #available(iOS 27.0, *) {
+                ToolBarExample()
+            } else {
+                FutureFeatureView()
+            }
         case .toolbarSpacer:
             if #available(iOS 26.0, *) {
                 ToolbarSpacerExample()
