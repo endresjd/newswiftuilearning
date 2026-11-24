@@ -130,6 +130,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case secureField = "SecureField (13)"
     case sfSymbolColor = "SF Symbol Colors (16)"
     case shareLink = "ShareLink (16)"
+    case sheetPlacement = "Sheet Placement (27)"
     case slider = "Slider (13)"
     case spriteKit = "SpriteKit (8)" // Unsure about the version!
     case stepper = "Stepper (13)"
@@ -462,6 +463,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             SFSymbolColor()
         case .shareLink:
             ShareLinkExample()
+        case .sheetPlacement:
+            if #available(iOS 27, *) {
+                SheetPlacementExample()
+            } else {
+                FutureFeatureView()
+            }
         case .slider:
             SliderExample()
         case .spriteKit:
