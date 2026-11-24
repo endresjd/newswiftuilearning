@@ -58,6 +58,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case firstAppear = "First Appear (15)"
     case forEach = "ForEach (13)"
     case form = "Form (13)"
+    case foundationModels = "FoundationModels (26)"
     case functionPlotting = "Function Plotting (18)"
     case geometryReader = "GeometryReader (13)"
     case grid = "Grid (16)"
@@ -283,6 +284,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             ForEachExample()
         case .form:
             FormExample()
+        case .foundationModels:
+            if #available(iOS 26, *) {
+                FoundationModelsExample()
+            } else {
+                FutureFeatureView()
+            }
         case .functionPlotting:
             FunctionPlottingExample()
         case .geometryReader:
