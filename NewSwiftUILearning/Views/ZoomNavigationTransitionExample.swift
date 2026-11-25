@@ -21,12 +21,7 @@ struct PartyView: View {
         if #available(iOS 18, *) {
             NavigationLink {
                 PartyDetailView(party: party)
-                    .navigationTransition(
-                        .zoom(
-                            sourceID: party.id,
-                            in: namespace
-                        )
-                    )
+                    .navigationTransition(.zoom(sourceID: party.id, in: namespace))
             } label: {
                 Text("Party!")
             }

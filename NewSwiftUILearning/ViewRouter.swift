@@ -21,6 +21,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case animatableProtocol = "AnimatableProtocl (13)"
     case anyLayout = "AnyLayout (16)"
     case anyShapeExample = "AnyShapeExample (16)"
+    case arrangementView = "ArrangementView (27.1)"
     case asyncImage = "AsyncImage (15)"
     case asyncStreamsObservable = "AsyncStreams Observable (13)"
     case bindingExtension = "Binding Extension (13)"
@@ -33,6 +34,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case circle = "Circle (13)"
     case color = "Color (13)"
     case colorPicker = "ColorPicker (14)"
+    case concentricCornerRadii = "ConcentricCornerRadii (27)"
     case concentricRectangle = "ConcentricRectangle (26)"
     case containerRelativeFrames = "ContainerRelativeFrames (17)"
     case containerRelativeShape = "ContainerRelativeShape (14)"
@@ -97,6 +99,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case navigationSplitView = "NavigationSplitView (16)"
     case navigationSubTitle = "Navigation Subtitle (26)"
     case navigationStack = "NavigationStack (16)"
+    case navigationTransition = "NavigationTransition (27)"
     case notification = "Notification (18)" // 18 because of the concurrency variants
     case navigationView = "NavigationViewExample (13) deprecated"
     case newLocationManager = "NewLocationManagerExample (17)"
@@ -112,6 +115,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case presentationStyle = "Presentation (18)"
     case previewableState = "Previews (18)"
     case progressView = "ProgressView (14)"
+    case prominentTab = "Prominent Tab (27)"
     case radialGradient = "RadialGradient (13)"
     case renameButton = "RenameButton (16)"
     case requestReview = "Request Review (16)"
@@ -123,6 +127,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case scenePadding = "Scene Padding (15)"
     case scrollEdgeEffect = "Scroll Edge Effect (26)"
     case scrollPosition = "ScrollPosition (18)"
+    case scrollingWithAnchor = "Scrolling With Anchor (18)"
     case scrollViewIndicators = "Scroll indicators (16)"
     case scrollViewKeyboard = "Scroll dismiss (16)"
     case scrollViewReader = "ScrollViewReader (14)"
@@ -133,10 +138,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case sfSymbolColor = "SF Symbol Colors (16)"
     case shareLink = "ShareLink (16)"
     case sheetPlacement = "Sheet Placement (27)"
+    case sizeToFitSheet = "Size to Fit Sheet (16)"
     case slider = "Slider (13)"
     case spriteKit = "SpriteKit (8)" // Unsure about the version!
     case stepper = "Stepper (13)"
     case stretchyView = "Stretchy View (17)"
+    case swipeActionsContainer = "Swipe Actions Container (27)"
     case subscriptionView = "SubscriptionView (13)"
     case table = "Table (16)"
     case tabSection = "TabSection (18)"
@@ -203,6 +210,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             AnyLayoutExample()
         case .anyShapeExample:
             AnyShapeExample()
+        case .arrangementView:
+            if #available(iOS 27.1, *) {
+                ArrangementViewSample()
+            } else {
+                FutureFeatureView()
+            }
         case .asyncImage:
             AsyncImageExample()
         case .asyncStreamsObservable:
@@ -227,6 +240,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             PieChartProgressExampleView()
         case .circle:
             CircleExample()
+        case .concentricCornerRadii:
+            if #available(iOS 27, *) {
+                ConcentricCornerRadiiExample()
+            } else {
+                FutureFeatureView()
+            }
         case .concentricRectangle:
             if #available(iOS 26, *) {
                 ConcentricRectangleExample()
@@ -377,6 +396,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             }
         case .navigationStack:
             NavigationStackExample()
+        case .navigationTransition:
+            if #available(iOS 27, *) {
+                NavigationTransitionSample()
+            } else {
+                FutureFeatureView()
+            }
         case .navigationView:
             NavigationViewExample()
         case .notification:
@@ -407,6 +432,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             PreviewStateExample()
         case .progressView:
             ProgressViewExample()
+        case .prominentTab:
+            if #available(iOS 27, *) {
+                ProminentTabExample()
+            } else {
+                FutureFeatureView()
+            }
         case .radialGradient:
             RadialGradientExample()
         case .renameButton:
@@ -441,6 +472,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             } else {
                 FutureFeatureView()
             }
+        case .scrollingWithAnchor:
+            ScrollingWithAnchorExample()
         case .interactiveScrollTarget:
             InteractiveContainerRelativeFrameExample()
         case .itemBasedAlert:
@@ -479,6 +512,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             } else {
                 FutureFeatureView()
             }
+        case .sizeToFitSheet:
+            SizeToFitSheetExample()
         case .slider:
             SliderExample()
         case .spriteKit:
@@ -487,6 +522,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             StepperExample()
         case .stretchyView:
             StretchyViewExample()
+        case .swipeActionsContainer:
+            if #available(iOS 27, *) {
+                SwipeActionsContainerExample()
+            } else {
+                FutureFeatureView()
+            }
         case .subscriptionView:
             Text("Same as .onReceive() view modifier")
         case .table:

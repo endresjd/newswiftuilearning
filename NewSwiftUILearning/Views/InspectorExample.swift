@@ -27,8 +27,10 @@ struct InspectorExample: View {
     let intrigued = "This is a string"
 
     var body: some View {
-        VStack(spacing: 50.0) {
+        VStack {
             Text("Inspectors vs. Sheets")
+
+            Divider()
 
             Button("Simple Inspector") {
                 simpleInspector.toggle()
@@ -48,6 +50,7 @@ struct InspectorExample: View {
                 LabeledContent("size", value: intrigued.count.formatted())
             }
             .navigationTitle("Inspector")
+            .presentationDetents([.medium, .large])
         }
         .inspector(isPresented: $presented) {
             // Requires more work and different placement for some of the
@@ -87,8 +90,6 @@ struct InspectorExample: View {
                     Label("Toggle Inspector", systemImage: "info.circle")
                 }
             }
-            //            }
-            //            .navigationTitle("Navigation Stack")
         }
         .sheet(isPresented: $sheet) {
             // The navigation modifiers here do nothing without a

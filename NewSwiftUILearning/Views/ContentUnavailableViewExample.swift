@@ -21,6 +21,7 @@ struct ContentUnavailableViewExample: View {
             Text("New mail you receive will appear here.")
         }
 
+        // Creates a ContentUnavailableView instance that conveys a search state
         ContentUnavailableView.search(text: "Search")
     }
 }
