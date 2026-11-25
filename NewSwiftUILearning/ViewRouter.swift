@@ -75,6 +75,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case interactiveScrollTarget = "Interactive Scrolling Frame (17)"
     case itemBasedAlert = "Item-Based Alert"
     case itemBasedSheet = "Item-Based Sheet (26)"
+    case keychain = "Keychain (2)"
     case keyFrameAnimator = "KeyFrameAnimator (17)"
     case label = "Label (14)"
     case labeledContent = "LabeledContent (16)"
@@ -106,6 +107,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case observation = "Observation Framework (17)"
     case offsetShape = "OffsetShape (13)"
     case outlineGroup = "OutlineGroup (14)"
+    case ownership = "UniqueBox, Ref, MutableRef (27)"
     case pasteButton = "PasteButton (16)"
     case path = "Path (13)"
     case phaseAnimator = "PhaseAnimator (17)"
@@ -119,6 +121,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case radialGradient = "RadialGradient (13)"
     case renameButton = "RenameButton (16)"
     case requestReview = "Request Review (16)"
+    case reservedRegions = "ReservedRegions (27.1)"
+    case resultBuilder = "Result Builder"
     case richText = "Rich Text edtior (26)"
     case rotatedShape = "RotatedShape (13)"
     case roundedRectangle = "RoundedRectangle (13)"
@@ -336,6 +340,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             } else {
                 FutureFeatureView()
             }
+        case .keychain:
+            KeychainExample()
         case .keyFrameAnimator:
             KeyframeAnimatorExample()
         case .label:
@@ -414,6 +420,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             OffsetShapeExample()
         case .outlineGroup:
             OutlineGroupExample()
+        case .ownership:
+            if #available(iOS 27, *) {
+                OwnershipExample()
+            } else {
+                FutureFeatureView()
+            }
         case .pasteButton:
             PasteButtonExample()
         case .path:
@@ -444,6 +456,14 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             RenameButtonExample()
         case .requestReview:
             RequestReviewExample()
+        case .reservedRegions:
+            if #available(iOS 27.1, *) {
+                ReservedRegionsExample()
+            } else {
+                FutureFeatureView()
+            }
+        case .resultBuilder:
+            ResultBuilderExample()
         case .richText:
             if #available(iOS 26, *) {
                 RichTextExample()
