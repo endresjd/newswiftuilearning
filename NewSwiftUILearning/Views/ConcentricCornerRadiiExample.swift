@@ -9,6 +9,9 @@ import SwiftUI
 
 /// Shows how to read concentric corner radii from a `GeometryProxy`.
 ///
+/// That may sound like a small geometry improvement, but it solves a surprisingly common problem:
+/// how do you make a custom-drawn view visually align with the rounded corners of the container
+/// around it?
 /// `ConcentricRectangle` draws concentric corners for you.  `GeometryProxy.concentricCornerRadii`
 /// instead returns the radii as a `RectangleCornerRadii` so they can be used with any API that takes
 /// corner radii, such as `UnevenRoundedRectangle(cornerRadii:)`.
