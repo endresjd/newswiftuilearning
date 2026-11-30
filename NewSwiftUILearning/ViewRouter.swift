@@ -67,6 +67,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case gridRow = "GridRow (16)"
     case group = "Group (13)"
     case guage = "Guage (16)"
+    case hapticFeedback = "Haptic Feedback (17)"
     case heroAnimation = "Hero Animation (18)"
     case httpTypes = "HTTPTypes (13)"
     case imageRenderer = "ImageRenderer (16)"
@@ -327,6 +328,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             GuageExample()
         case .group:
             GroupExample()
+        case .hapticFeedback:
+            HapticFeedbackExample()
         case .heroAnimation:
             HeroAnimationView()
         case .httpTypes:

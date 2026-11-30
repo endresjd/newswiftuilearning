@@ -87,8 +87,8 @@ struct SFSymbolsExample: View {
                     Image(systemName: magicReplace ? "plus.circle.fill" : "checkmark.circle.fill")
                         .font(.system(size: 64))
                         .foregroundStyle(.red)
-                        .contentTransition (
-                            .symbolEffect (
+                        .contentTransition(
+                            .symbolEffect(
                                 .replace.magic(fallback: .downUp.byLayer), options: .nonRepeating
                             )
                         )
