@@ -140,6 +140,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case sectionIndexLabel = "Section Index Label (26)"
     case secureField = "SecureField (13)"
     case sfSymbolColor = "SF Symbol Colors (16)"
+    case sfSymbols = "SF Symbols (17/26)"
     case shareLink = "ShareLink (16)"
     case sheetPlacement = "Sheet Placement (27)"
     case sizeToFitSheet = "Size to Fit Sheet (16)"
@@ -524,6 +525,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             SecureFieldExample()
         case .sfSymbolColor:
             SFSymbolColor()
+        case .sfSymbols:
+            SFSymbolsExample()
         case .shareLink:
             ShareLinkExample()
         case .sheetPlacement:
