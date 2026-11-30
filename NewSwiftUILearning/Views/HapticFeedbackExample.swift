@@ -12,6 +12,8 @@ import SwiftUI
 /// Covers fixed feedback played when a trigger value changes, impact feedback with a custom
 /// weight and intensity, feedback that only plays when a condition is met, and feedback chosen
 /// by a closure based on the old and new trigger values. Haptics only play on a physical device.
+///
+/// - SeeAlso: [Enabling Haptic Feedback with sensoryFeedback in SwiftUI](https://serialcoder.dev/swiftui/enabling-haptic-feedback-with-sensoryfeedback-in-swiftui)
 struct HapticFeedbackExample: View {
     /// The phases used to choose feedback with a closure.
     enum Phase: String, CaseIterable {
