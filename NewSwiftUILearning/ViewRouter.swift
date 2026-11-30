@@ -105,6 +105,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case notification = "Notification (18)" // 18 because of the concurrency variants
     case navigationView = "NavigationViewExample (13) deprecated"
     case newLocationManager = "NewLocationManagerExample (17)"
+    case networkPathMonitor = "Network Path Monitor (17)"
     case observation = "Observation Framework (17)"
     case offsetShape = "OffsetShape (13)"
     case outlineGroup = "OutlineGroup (14)"
@@ -418,6 +419,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             ScheduledNotificationsExamples()
         case .newLocationManager:
             NewLocationManagerExample()
+        case .networkPathMonitor:
+            NetworkPathMonitorExample()
         case .observation:
             LibraryView()
         case .offsetShape:
