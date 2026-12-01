@@ -13,6 +13,8 @@ import SwiftUI
 /// modifier insets a view by the value of a `ContentMarginGuide`. The `.container` guide
 /// resolves to the margins of the container the view appears in, so a view can lay itself
 /// out against the same metric as the content around it.
+///
+/// - SeeAlso: [How to use layoutMarginsGuide in SwiftUI](https://sarunw.com/posts/swiftui-content-margin-guide)
 @available(iOS 27.1, *)
 struct ContentMarginGuideExample: View {
     /// The edges the guide insets.
