@@ -24,6 +24,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case arrangementView = "ArrangementView (27.1)"
     case asyncImage = "AsyncImage (15)"
     case asyncStreamsObservable = "AsyncStreams Observable (13)"
+    case backgroundTask = "BGTaskScheduler (13)"
     case bindingExtension = "Binding Extension (13)"
     case blendModes = "Blend Modes (13)"
     case buttonBorderShape = "ButtonBorderShape (15)"
@@ -38,6 +39,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case concentricRectangle = "ConcentricRectangle (26)"
     case containerRelativeFrames = "ContainerRelativeFrames (17)"
     case containerRelativeShape = "ContainerRelativeShape (14)"
+    case contentMarginGuide = "ContentMargins(for:) Guide (27.1)"
     case contentMargins = "ContentMargins (17)"
     case contentUnavailable = "ContentUnavailableView (17)"
     case controls = "Controls (18)"
@@ -227,6 +229,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             AsyncImageExample()
         case .asyncStreamsObservable:
             AsyncStreamsObservable()
+        case .backgroundTask:
+            BackgroundTaskExample()
         case .bindingExtension:
             BindingExtensions()
         case .blendModes:
@@ -267,6 +271,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             ColorExample()
         case .colorPicker:
             ColorPickerExample()
+        case .contentMarginGuide:
+            if #available(iOS 27.1, *) {
+                ContentMarginGuideExample()
+            } else {
+                FutureFeatureView()
+            }
         case .contentMargins:
             ContentMarginsExample()
         case .contentUnavailable:

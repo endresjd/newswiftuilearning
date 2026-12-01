@@ -71,5 +71,8 @@ struct NewSwiftUILearningApp: App {
     init() {
         // Configure Tip's data container
         try? Tips.configure()
+
+        // Background tasks must be registered before the app finishes launching.
+        BackgroundRefreshService.shared.register()
     }
 }
