@@ -47,6 +47,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case customContainer = "Custom Container View (18)"
     case datePicker = "DatePicker (13)"
     case deferGesture = "Defer Gesture (16)"
+    case deviceHinge = "DeviceHinge (27.1)"
     case disclosureGroup = "DisclosureGroup (14)"
     case divider = "Divider (13)"
     case dragAndDrop = "Drag and Drop (16)"
@@ -291,6 +292,12 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             DatePickerExample()
         case .deferGesture:
             DeferSystemGestures()
+        case .deviceHinge:
+            if #available(iOS 27.1, *) {
+                DeviceHingeExample()
+            } else {
+                FutureFeatureView()
+            }
         case .disclosureGroup:
             DisclosureGroupExample()
         case .divider:
