@@ -21,6 +21,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case animatableProtocol = "AnimatableProtocl (13)"
     case anyLayout = "AnyLayout (16)"
     case anyShapeExample = "AnyShapeExample (16)"
+    case appearsActive = "appearsActive (15)"
     case arrangementView = "ArrangementView (27.1)"
     case asyncImage = "AsyncImage (15)"
     case asyncStreamsObservable = "AsyncStreams Observable (13)"
@@ -220,6 +221,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             AnyLayoutExample()
         case .anyShapeExample:
             AnyShapeExample()
+        case .appearsActive:
+            AppearsActiveExample()
         case .arrangementView:
             if #available(iOS 27.1, *) {
                 ArrangementViewSample()
