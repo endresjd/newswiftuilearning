@@ -14,6 +14,7 @@
 		45C427972E3EF60700A42AAF /* MacpluginsMacros in Frameworks */ = {isa = PBXBuildFile; productRef = 45C427962E3EF60700A42AAF /* MacpluginsMacros */; };
 		45D0C0112F2A00010000A003 /* Collections in Frameworks */ = {isa = PBXBuildFile; productRef = 45D0C0112F2A00010000A002 /* Collections */; };
 		45D0C0122F2A00010000A003 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 45D0C0122F2A00010000A002 /* Algorithms */; };
+		45D0C0132F2A00010000A003 /* Numerics in Frameworks */ = {isa = PBXBuildFile; productRef = 45D0C0132F2A00010000A002 /* Numerics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,6 +71,7 @@
 				45C427972E3EF60700A42AAF /* MacpluginsMacros in Frameworks */,
 				45D0C0112F2A00010000A003 /* Collections in Frameworks */,
 				45D0C0122F2A00010000A003 /* Algorithms in Frameworks */,
+				45D0C0132F2A00010000A003 /* Numerics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,6 +151,7 @@
 				45C427962E3EF60700A42AAF /* MacpluginsMacros */,
 				45D0C0112F2A00010000A002 /* Collections */,
 				45D0C0122F2A00010000A002 /* Algorithms */,
+				45D0C0132F2A00010000A002 /* Numerics */,
 			);
 			productName = NewSwiftUILearning;
 			productReference = 45DFA8682AFFEC6A003A1F54 /* NewSwiftUILearning.app */;
@@ -235,6 +238,7 @@
 				45C427952E3EF60700A42AAF /* XCRemoteSwiftPackageReference "SwiftMacros" */,
 				45D0C0112F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-collections" */,
 				45D0C0122F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-algorithms" */,
+				45D0C0132F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-numerics" */,
 			);
 			productRefGroup = 45DFA8692AFFEC6A003A1F54 /* Products */;
 			projectDirPath = "";
@@ -720,6 +724,14 @@
 				minimumVersion = 1.2.0;
 			};
 		};
+		45D0C0132F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-numerics" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-numerics.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -757,6 +769,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 45D0C0122F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
 			productName = Algorithms;
+		};
+		45D0C0132F2A00010000A002 /* Numerics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 45D0C0132F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-numerics" */;
+			productName = Numerics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
