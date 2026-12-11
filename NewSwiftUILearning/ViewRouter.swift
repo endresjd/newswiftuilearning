@@ -155,6 +155,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case spriteKit = "SpriteKit (8)" // Unsure about the version!
     case stepper = "Stepper (13)"
     case stretchyView = "Stretchy View (17)"
+    case swiftAlgorithms = "Swift Algorithms (13)"
+    case swiftCollections = "Swift Collections (13)"
     case swipeActionsContainer = "Swipe Actions Container (27)"
     case subscriptionView = "SubscriptionView (13)"
     case table = "Table (16)"
@@ -574,6 +576,10 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             StepperExample()
         case .stretchyView:
             StretchyViewExample()
+        case .swiftAlgorithms:
+            SwiftAlgorithmsExample()
+        case .swiftCollections:
+            SwiftCollectionsExample()
         case .swipeActionsContainer:
             if #available(iOS 27, *) {
                 SwipeActionsContainerExample()

@@ -12,6 +12,8 @@
 		454CF1D42BAB711F00A6AA80 /* HTTPTypesFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 454CF1D32BAB711F00A6AA80 /* HTTPTypesFoundation */; };
 		457690DB2D96F26B00493941 /* Macplugins in Frameworks */ = {isa = PBXBuildFile; productRef = 457690DA2D96F26B00493941 /* Macplugins */; };
 		45C427972E3EF60700A42AAF /* MacpluginsMacros in Frameworks */ = {isa = PBXBuildFile; productRef = 45C427962E3EF60700A42AAF /* MacpluginsMacros */; };
+		45D0C0112F2A00010000A003 /* Collections in Frameworks */ = {isa = PBXBuildFile; productRef = 45D0C0112F2A00010000A002 /* Collections */; };
+		45D0C0122F2A00010000A003 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 45D0C0122F2A00010000A002 /* Algorithms */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +68,8 @@
 				457690DB2D96F26B00493941 /* Macplugins in Frameworks */,
 				4531D3EE2DA01AA300F3BD28 /* AsyncAlgorithms in Frameworks */,
 				45C427972E3EF60700A42AAF /* MacpluginsMacros in Frameworks */,
+				45D0C0112F2A00010000A003 /* Collections in Frameworks */,
+				45D0C0122F2A00010000A003 /* Algorithms in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +147,8 @@
 				457690DA2D96F26B00493941 /* Macplugins */,
 				4531D3ED2DA01AA300F3BD28 /* AsyncAlgorithms */,
 				45C427962E3EF60700A42AAF /* MacpluginsMacros */,
+				45D0C0112F2A00010000A002 /* Collections */,
+				45D0C0122F2A00010000A002 /* Algorithms */,
 			);
 			productName = NewSwiftUILearning;
 			productReference = 45DFA8682AFFEC6A003A1F54 /* NewSwiftUILearning.app */;
@@ -227,6 +233,8 @@
 				45B4AD252C1A13B600552EFF /* XCRemoteSwiftPackageReference "macplugins" */,
 				4531D3EC2DA01AA300F3BD28 /* XCRemoteSwiftPackageReference "swift-async-algorithms" */,
 				45C427952E3EF60700A42AAF /* XCRemoteSwiftPackageReference "SwiftMacros" */,
+				45D0C0112F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-collections" */,
+				45D0C0122F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-algorithms" */,
 			);
 			productRefGroup = 45DFA8692AFFEC6A003A1F54 /* Products */;
 			projectDirPath = "";
@@ -696,6 +704,22 @@
 				minimumVersion = 1.0.8;
 			};
 		};
+		45D0C0112F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-collections" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-collections.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.4;
+			};
+		};
+		45D0C0122F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-algorithms.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -723,6 +747,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 45C427952E3EF60700A42AAF /* XCRemoteSwiftPackageReference "SwiftMacros" */;
 			productName = MacpluginsMacros;
+		};
+		45D0C0112F2A00010000A002 /* Collections */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 45D0C0112F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-collections" */;
+			productName = Collections;
+		};
+		45D0C0122F2A00010000A002 /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 45D0C0122F2A00010000A001 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
