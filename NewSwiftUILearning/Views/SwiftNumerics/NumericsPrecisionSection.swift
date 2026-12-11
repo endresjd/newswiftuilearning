@@ -24,7 +24,7 @@ struct NumericsPrecisionSection: View {
                 title: "expMinusOne(x) compared with exp(x) - 1",
                 rows: [
                     "accurate = \(NumericsDemo.format(expResult.accurate))",
-                    "naive = \(NumericsDemo.format(expResult.naive))"
+                    "naive = \(NumericsDemo.format(expResult.naive))",
                 ]
             )
 
@@ -32,7 +32,7 @@ struct NumericsPrecisionSection: View {
                 title: "log(onePlus: x) compared with log(1 + x)",
                 rows: [
                     "accurate = \(NumericsDemo.format(logResult.accurate))",
-                    "naive = \(NumericsDemo.format(logResult.naive))"
+                    "naive = \(NumericsDemo.format(logResult.naive))",
                 ]
             )
         }

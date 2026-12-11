@@ -33,6 +33,9 @@ struct ContentView: View {
     /// on-screen list.
     @State private var searchTerm = ""
 
+    /// The order in which the views are listed, stored per scene.
+    @SceneStorage("viewSortOrder") private var sortOrder = ViewSortOrder.version
+
     /// State of navigation when using a NavigationStack.
     ///
     /// - Important: WHAT THE FUCK?  IF THIS IS ENVIRONMENT THEN THE COMPILER CAN'T FUCKING FIND IT?
@@ -47,20 +50,14 @@ struct ContentView: View {
     /// Returns a list of views that will show in the list based on the value of `searchTerm`.
     private var searchResults: [ViewRouter] {
         guard !searchTerm.isEmpty else {
-            return ViewRouter.allCases.sorted { left, right in
-                if left.version > right.version {
-                    return true
-                }
-
-                return left.name < right.name
-            }
+            return sortOrder.sorted(ViewRouter.allCases)
         }
 
         let results = ViewRouter.allCases.filter { router in
             router.name.lowercased().contains(searchTerm.lowercased())
         }
 
-        return results
+        return sortOrder.sorted(results)
     }
 
     /// Contents for a navigation view that isn't selection based.
@@ -109,6 +106,9 @@ struct ContentView: View {
             // detail column
             List(searchResults, selection: $selection) { view in
                 Text(view.name)
+            }
+            .toolbar {
+                ViewSortOrderMenu(sortOrder: $sortOrder)
             }
             .navigationTitle("Views")
         } detail: {
@@ -161,6 +161,9 @@ struct ContentView: View {
                 NavigationLink(view.rawValue, value: view)
             }
             .searchable(text: $searchTerm)
+            .toolbar {
+                ViewSortOrderMenu(sortOrder: $sortOrder)
+            }
             .navigationDestination(for: ViewRouter.self) { selectedView in
                 selectedView
                     .view
@@ -204,6 +207,9 @@ struct ContentView: View {
                 NavigationLink(view.rawValue, value: view)
             }
             .searchable(text: $searchTerm)
+            .toolbar {
+                ViewSortOrderMenu(sortOrder: $sortOrder)
+            }
             .navigationDestination(for: ViewRouter.self) { selectedView in
                 selectedView
                     .view

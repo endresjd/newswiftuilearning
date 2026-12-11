@@ -55,7 +55,7 @@ enum NumericsDemo {
             "pow(x, 3) = \(format(Double.pow(x, 3)))",
             "root(x, 3) = \(format(Double.root(x, 3)))",
             "hypot(x, 1) = \(format(Double.hypot(x, 1)))",
-            "atan2(y: x, x: 1) = \(format(Double.atan2(y: x, x: 1)))"
+            "atan2(y: x, x: 1) = \(format(Double.atan2(y: x, x: 1)))",
         ]
     }
 
@@ -93,7 +93,7 @@ enum NumericsDemo {
             "gamma(x) = \(format(Double.gamma(x)))",
             "logGamma(x) = \(format(Double.logGamma(x)))",
             "erf(x) = \(format(Double.erf(x)))",
-            "erfc(x) = \(format(Double.erfc(x)))"
+            "erfc(x) = \(format(Double.erfc(x)))",
         ]
     }
 
@@ -130,7 +130,7 @@ enum NumericsDemo {
 
         return [
             "Float = \(single)",
-            "Double = \(double)"
+            "Double = \(double)",
         ]
     }
 
@@ -177,14 +177,16 @@ enum NumericsDemo {
     ///   - rhs: The second number.
     /// - Returns: One line of text per operation.
     static func complexArithmetic(_ lhs: Complex<Double>, _ rhs: Complex<Double>) -> [String] {
-        let quotientText = quotient(lhs, rhs).map { result in
-            format(result)
-        }
+        let quotientText =
+            quotient(lhs, rhs)
+            .map { result in
+                format(result)
+            }
 
         return [
             "z + w = \(format(sum(lhs, rhs)))",
             "z * w = \(format(product(lhs, rhs)))",
-            "z / w = \(quotientText ?? "undefined")"
+            "z / w = \(quotientText ?? "undefined")",
         ]
     }
 
@@ -196,7 +198,7 @@ enum NumericsDemo {
         [
             "length = \(format(value.length))",
             "phase = \(format(value.phase)) rad",
-            "conjugate = \(format(value.conjugate))"
+            "conjugate = \(format(value.conjugate))",
         ]
     }
 
@@ -213,7 +215,7 @@ enum NumericsDemo {
             "exp(z) = \(format(Complex<Double>.exp(value)))",
             "log(z) = \(format(Complex<Double>.log(value)))",
             "sqrt(z) = \(format(Complex<Double>.sqrt(value)))",
-            "sin(z) = \(format(Complex<Double>.sin(value)))"
+            "sin(z) = \(format(Complex<Double>.sin(value)))",
         ]
     }
 
@@ -239,8 +241,10 @@ enum NumericsDemo {
 
         let step = 2 * Double.pi / Double(count)
 
-        return (0..<count).map { index in
-            Complex<Double>(length: 1, phase: step * Double(index))
-        }
+        return
+            (0..<count)
+            .map { index in
+                Complex<Double>(length: 1, phase: step * Double(index))
+            }
     }
 }
