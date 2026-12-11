@@ -135,6 +135,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case safeArea = "Safe Area (13)"
     case scaledShape = "ScaledShape (13)"
     case scenePadding = "Scene Padding (15)"
+    case sceneStorage = "SceneStorage (14)"
     case scrollEdgeEffect = "Scroll Edge Effect (26)"
     case scrollPosition = "ScrollPosition (18)"
     case scrollingWithAnchor = "Scrolling With Anchor (18)"
@@ -507,6 +508,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             ScaledShapeExample()
         case .scenePadding:
             ScenePaddingExample()
+        case .sceneStorage:
+            SceneStorageExample()
         case .scrollEdgeEffect:
             if #available(iOS 26.0, *) {
                 ScrollEdgeEffectStyleExample()
