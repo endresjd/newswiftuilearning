@@ -30,15 +30,18 @@ struct ContentView: View {
     @State private var selection: ViewRouter? = nil
 
     /// Holds the typed in search term that will be used to filter the views in the
-    /// on-screen list.
-    @State private var searchTerm = ""
+    /// on-screen list, stored per scene.
+    @SceneStorage("searchTerm") private var searchTerm = ""
 
     /// The order in which the views are listed, stored per scene.
     @SceneStorage("viewSortOrder") private var sortOrder = ViewSortOrder.version
 
-    /// State of navigation when using a NavigationStack.
+    /// The raw value of the selected route for the adaptive split view, stored per scene.
     ///
-    /// - Important: WHAT THE FUCK?  IF THIS IS ENVIRONMENT THEN THE COMPILER CAN'T FUCKING FIND IT?
+    /// A `nil` value indicates no selection.
+    @SceneStorage("selectedRoute") private var savedRoute: String?
+
+    /// State of navigation when using a NavigationStack.
     @State private var pathStore = PathStore()
 
     /// Location manager for example.
@@ -46,6 +49,9 @@ struct ContentView: View {
     /// Some of the examples in the router require location information.  This is used
     /// here, the top level, to request authorization for the whole app.
     private let locationManager = LocationManager()
+
+    /// The user defaults key under which the selected navigation route is saved.
+    private let savedNavigationKey = "savedNavigation"
 
     /// Returns a list of views that will show in the list based on the value of `searchTerm`.
     private var searchResults: [ViewRouter] {
@@ -77,9 +83,7 @@ struct ContentView: View {
         }
         .onAppear {
             // Read the saved navigation route from defaults and set the navigation path
-            if let data = UserDefaults.standard.data(forKey: "savedNavigation"),
-                let decodedPath = try? JSONDecoder().decode(ViewRouter.self, from: data)
-            {
+            if let data = UserDefaults.standard.data(forKey: savedNavigationKey), let decodedPath = try? JSONDecoder().decode(ViewRouter.self, from: data) {
                 logger.debug("Restored navigation path")
 
                 selection = decodedPath
@@ -88,7 +92,7 @@ struct ContentView: View {
         .onDisappear {
             // Save the navigation path to user defaults
             if let encodedPath = try? JSONEncoder().encode(selection) {
-                UserDefaults.standard.set(encodedPath, forKey: "savedNavigation")
+                UserDefaults.standard.set(encodedPath, forKey: savedNavigationKey)
 
                 logger.debug("Saved navigation path")
             }
@@ -126,9 +130,7 @@ struct ContentView: View {
         }
         .onAppear {
             // Read the saved navigation route from defaults and set the navigation path
-            if let data = UserDefaults.standard.data(forKey: "savedNavigation"),
-                let decodedPath = try? JSONDecoder().decode(ViewRouter.self, from: data)
-            {
+            if let data = UserDefaults.standard.data(forKey: savedNavigationKey), let decodedPath = try? JSONDecoder().decode(ViewRouter.self, from: data) {
                 logger.debug("Restored navigation path")
 
                 selection = decodedPath
@@ -137,7 +139,7 @@ struct ContentView: View {
         .onDisappear {
             // Save the navigation path to user defaults
             if let encodedPath = try? JSONEncoder().encode(selection) {
-                UserDefaults.standard.set(encodedPath, forKey: "savedNavigation")
+                UserDefaults.standard.set(encodedPath, forKey: savedNavigationKey)
 
                 logger.debug("Saved navigation path")
             }
@@ -153,46 +155,31 @@ struct ContentView: View {
     /// view modifier into the NavigationStack, because in this case it will push the view to the current
     /// NavigationStack.
     ///
-    /// - Important: It feels weird for this because the row doesn't select in the first column
+    /// The selected route is persisted with scene storage and restored on the next launch.
     @ViewBuilder
     var adaptiveBody: some View {
         NavigationSplitView {
-            List(searchResults) { view in
-                NavigationLink(view.rawValue, value: view)
+            // The selection binding is backed by scene storage, so every change is
+            // persisted immediately and restored before the first render.
+            List(searchResults, id: \.rawValue, selection: $savedRoute) { view in
+                Text(view.name)
             }
             .searchable(text: $searchTerm)
             .toolbar {
                 ViewSortOrderMenu(sortOrder: $sortOrder)
             }
-            .navigationDestination(for: ViewRouter.self) { selectedView in
-                selectedView
-                    .view
-                    .navigationTitle(selectedView.name)
-            }
             .navigationTitle("Views")
             .task {
                 locationManager.requestWhenInUseAuthorization()
             }
-            .onAppear {
-                // Read the saved navigation route from defaults and set the navigation path
-                if let data = UserDefaults.standard.data(forKey: "savedNavigation"),
-                    let decodedPath = try? JSONDecoder().decode(ViewRouter.self, from: data)
-                {
-                    logger.debug("Restored navigation path")
-
-                    selection = decodedPath
-                }
-            }
-            .onDisappear {
-                // Save the navigation path to user defaults
-                if let encodedPath = try? JSONEncoder().encode(selection) {
-                    UserDefaults.standard.set(encodedPath, forKey: "savedNavigation")
-
-                    logger.debug("Saved navigation path")
-                }
-            }
         } detail: {
-            ContentUnavailableView("Use sidebar navigation", systemImage: "sidebar.left")
+            if let savedRoute, let route = ViewRouter(rawValue: savedRoute) {
+                route
+                    .view
+                    .navigationTitle(route.name)
+            } else {
+                ContentUnavailableView("Use sidebar navigation", systemImage: "sidebar.left")
+            }
         }
         .task {
             locationManager.requestWhenInUseAuthorization()
@@ -202,7 +189,7 @@ struct ContentView: View {
     @ViewBuilder
     var stackBody: some View {
         // TODO: See what .searchable and (path: $pathStore.path) don't get along.
-        NavigationStack {
+        NavigationStack(path: $pathStore.path) {
             List(searchResults) { view in
                 NavigationLink(view.rawValue, value: view)
             }

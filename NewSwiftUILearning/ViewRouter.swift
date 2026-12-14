@@ -18,7 +18,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case angularGradient = "AngularGradient (13)"
     case animationBasics = "Animation Basics (17)"
     case animimatableMacro = "Animatable Macro (26)"
-    case animatableProtocol = "AnimatableProtocl (13)"
+    case animatableProtocol = "AnimatableProtocol (13)"
     case anyLayout = "AnyLayout (16)"
     case anyShapeExample = "AnyShapeExample (16)"
     case appearsActive = "appearsActive (15)"

@@ -25,12 +25,20 @@ final class PathStore {
     }
 
     init() {
-        if let data = UserDefaults.standard.data(forKey: keyName),
-            let decoded = try? JSONDecoder().decode(NavigationPath.CodableRepresentation.self, from: data)
-        {
+        guard let data = UserDefaults.standard.data(forKey: keyName) else {
+            logger.debug("No saved navigation path found")
+
+            return
+        }
+
+        do {
+            let decoded = try JSONDecoder().decode(NavigationPath.CodableRepresentation.self, from: data)
+
             path = NavigationPath(decoded)
 
             logger.debug("Restored navigation path")
+        } catch {
+            logger.error("Failed to restore navigation path: \(error)")
         }
     }
 
@@ -45,7 +53,7 @@ final class PathStore {
 
             UserDefaults.standard.set(encodedPath, forKey: keyName)
 
-            logger.debug("Saved navigation path")
+            logger.debug("Saved navigation path \(encodedPath.count) bytes")
         } catch {
             logger.error("Failed to save navigation data: \(error)")
         }
