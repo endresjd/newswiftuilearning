@@ -44,7 +44,7 @@ struct EnvironmentExample: View {
             _ = shared.sharedText
         } onChange: { [currentText] in
             // Recursively observe again, if needed. Use a microtask to avoid stack overflow.
-            Task { @MainActor [self] in
+            Task { @MainActor in
                 print("sharedText changed from \(currentText) to \(shared.sharedText)")
 
                 trackSharedText()
