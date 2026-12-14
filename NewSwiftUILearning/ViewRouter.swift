@@ -179,6 +179,7 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
     case transformedShape = "TransformedShape (13)"
     case triggerPattern = "Trigger"
     case typedThrows = "Typed Throws"
+    case undoManager = "UndoManager (13)"
     case viewGrouping = "View grouping (17)"
     case visualEffect = "visualEffect (17)"
     case weatherKit = "WeatherKit (16)"
@@ -651,6 +652,8 @@ enum ViewRouter: String, CaseIterable, Hashable, Codable {
             TriggerPatternExample()
         case .typedThrows:
             TypedThrowsView()
+        case .undoManager:
+            UndoManagerExample()
         case .viewGrouping:
             ViewGroupingExample()
         case .visualEffect:
